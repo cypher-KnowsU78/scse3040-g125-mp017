@@ -1,0 +1,39 @@
+paths:
+  raw_train: "data/raw/train.csv"
+  raw_later: "data/raw/later.csv"
+  holdout: "data/raw/holdout_features.csv"
+  model_output: "models/model.joblib"
+  findings_report: "reports/findings.yaml"
+  predictions_output: "predictions/holdout_predictions.csv"
+
+data:
+  target_col: "rent_rs"
+  leaking_col: "rent_in_signed_agreement"
+  group_col: "locality"
+  unit_mixup_col: "building_age_yr"
+  unit_mixup_group: "Market Side"
+  unit_mixup_factor: 12.0
+  sentinel_col: "meals_per_day"
+  sentinel_val: -1
+  numeric_features:
+    - "distance_to_campus_km"
+    - "room_area_sqft"
+    - "sharing"
+    - "meals_per_day"
+    - "building_age_yr"
+    - "wifi_mbps"
+  categorical_features:
+    - "furnishing"
+    - "locality"
+
+training:
+  test_size: 0.2
+  random_state: 42
+  experiment_name: "mp017-pg-rent-lucknow"
+  registered_model_name: "mp017-rent-predictor"
+  tracking_uri: "sqlite:///mlflow.db"
+
+monitoring:
+  psi_bins: 10
+  retrain_split_ratio: 0.7
+  promotion_improvement_threshold: 0.10

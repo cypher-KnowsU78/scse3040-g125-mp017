@@ -6,10 +6,9 @@
 
 ## Group Members
 - S24CSEU0800 - Divyanshuraj
-- S24CSEU0819 - DhruvGupta
 - S24CSEU0793 - GADDETANISHQ
 - S24CSEU1147 - SHREYANSHGUPTA
-- S24CSEU0815 - DhruvGadia
+
 
 ## Project Structure
 - `data/raw/` - DVC-tracked datasets (`train.csv.dvc`, `later.csv.dvc`) and `holdout_features.csv`

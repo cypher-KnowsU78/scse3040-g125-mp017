@@ -36,10 +36,10 @@ data_issues:
     true_levels: null
 
 tracking:
-  experiment_name: null
-  best_run_id: null
-  registered_model_name: null
-  champion_version: null
+  experiment_name: mp017-rent
+  best_run_id: 0685f5349ab04fb199c709c82896c09e
+  registered_model_name: mp017-rent-model
+  champion_version: 1
 
 monitoring:
   psi:

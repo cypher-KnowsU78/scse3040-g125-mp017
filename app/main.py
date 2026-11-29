@@ -1,13 +1,25 @@
 """FastAPI prediction service for MP017: PG Room Rent (Lucknow)."""
 from contextlib import asynccontextmanager
+import json
+import logging
 import os
 from pathlib import Path
+import sys
+import time
 from typing import Any
 
 import joblib
 import pandas as pd
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
+
+logger = logging.getLogger("mp017.api")
+if not logger.handlers:
+    handler = logging.StreamHandler(sys.stdout)
+    handler.setFormatter(logging.Formatter("%(message)s"))
+    logger.addHandler(handler)
+logger.setLevel(logging.INFO)
+logger.propagate = False
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_MODEL_PATH = BASE_DIR / "models" / "model.joblib"
@@ -93,6 +105,19 @@ def predict(
     model: Any = Depends(get_model),
 ) -> RentPredictionResponse:
     """Predict PG room rent in INR from validated room and location features."""
+    start_time = time.perf_counter()
     input_df = pd.DataFrame([payload.model_dump()], columns=FEATURES)
     pred_value = float(model.predict(input_df)[0])
+    latency_ms = round((time.perf_counter() - start_time) * 1000, 3)
+    logger.info(
+        json.dumps(
+            {
+                "event": "prediction",
+                "endpoint": "/predict",
+                "status_code": 200,
+                "prediction": round(pred_value, 2),
+                "latency_ms": latency_ms,
+            }
+        )
+    )
     return RentPredictionResponse(prediction=pred_value)

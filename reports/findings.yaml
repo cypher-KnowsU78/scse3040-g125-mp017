@@ -1,22 +1,17 @@
-# MP017 findings --- fill in every value, keep every key.
-# The marking tool reads this file. Write null only where the comment says so.
-# Use the exact column names and group values from your data files.
-
-group_id: "G125"
-problem_id: "MP017"
-
+group_id: G125
+problem_id: MP017
 data_issues:
   leaking_column:
     present: true
-    column: "rent_in_signed_agreement"
+    column: rent_in_signed_agreement
   unit_mixup:
     present: true
-    column: "building_age_yr"
-    group_value: "Market Side"
+    column: building_age_yr
+    group_value: Market Side
     factor: 12
   sentinel_value:
     present: true
-    column: "meals_per_day"
+    column: meals_per_day
     value: -1
     count: 32
   duplicate_rows:
@@ -34,27 +29,25 @@ data_issues:
     present: false
     column: null
     true_levels: null
-
 tracking:
   experiment_name: mp017-rent
-  best_run_id: 0685f5349ab04fb199c709c82896c09e
+  best_run_id: 4326ea243a584577b701d52c2f4e8036
   registered_model_name: mp017-rent-model
-  champion_version: 1
-
+  champion_version: 2
 monitoring:
   psi:
-    distance_to_campus_km: null
-    room_area_sqft: null
-    sharing: null
-    meals_per_day: null
-    building_age_yr: null
-    wifi_mbps: null
-  most_drifted_feature: null
+    distance_to_campus_km: 5.235
+    room_area_sqft: 0.0378
+    sharing: 0.0012
+    meals_per_day: 0.0071
+    building_age_yr: 0.0221
+    wifi_mbps: 0.0319
+  most_drifted_feature: distance_to_campus_km
   mae_by_group:
-    'Sector East': null
-    'Sector West': null
-    'Market Side': null
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+    Sector East: 1572.4
+    Sector West: 1682.06
+    Market Side: 3546.88
+  worst_served_group: Market Side
+  mae_v1_on_check: 2204.8
+  mae_v2_on_check: 1933.39
+  decision: promote

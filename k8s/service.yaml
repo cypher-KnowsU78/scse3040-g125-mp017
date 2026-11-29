@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mp017-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: mp017-api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
